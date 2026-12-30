@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Accesos fiscales y vencimientos · Pacioli",
+  "short_name": "Accesos fiscales",
+  "description": "Entrá a ARCA y a cada fisco con la clave de cada cliente ya puesta, y mirá qué vence. Las claves quedan cifradas con tu huella.",
+  "version": "2.0.0",
+  "minimum_chrome_version": "127",
+  "icons": { "16": "iconos/16.png", "32": "iconos/32.png", "48": "iconos/48.png", "128": "iconos/128.png" },
+  "action": {
+    "default_title": "Accesos fiscales y vencimientos · Pacioli",
+    "default_popup": "panel.html",
+    "default_icon": { "16": "iconos/16.png", "32": "iconos/32.png" }
+  },
+  "background": { "service_worker": "fondo.js", "type": "module" },
+  "permissions": ["storage", "alarms", "notifications", "scripting"],
+  "host_permissions": ["https://api.pacioli.ar/*", "https://auth.afip.gob.ar/*"],
+  "optional_host_permissions": [
+    "https://claveciudad.agip.gob.ar/*",
+    "https://atm.mendoza.gov.ar/*",
+    "https://atp.ecom.com.ar/*",
+    "https://www.dgrsalta.gov.ar/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://api.pacioli.ar; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+  }
+}

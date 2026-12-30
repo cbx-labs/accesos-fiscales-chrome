@@ -1,0 +1,23 @@
+{
+  "name": "accesos-fiscales-chrome",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node armar.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:extension": "node prueba/recorrido.mjs",
+    "test:accesos": "node prueba/accesos.mjs",
+    "test:arca": "node prueba/ir-arca.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.2",
+    "playwright-core": "^1.50.0"
+  },
+  "license": "MIT"
+}
