@@ -71,7 +71,7 @@ const mostrar = async (): Promise<void> => {
  * si hace falta, pasa a la pantalla de la clave: toca un botón sólo si dice «Siguiente». La página puede cambiar de
  * dirección sin recargarse, así que se comprueba pegado a cada escritura y al toque; si cambió, `null`.
  */
-async function enLaPagina(i: Ingreso, datos: { usuario?: string; clave?: string } | null): Promise<{ usuario: boolean; clave: boolean; error: string } | null> {
+export async function enLaPagina(i: Ingreso, datos: { usuario?: string; clave?: string } | null): Promise<{ usuario: boolean; clave: boolean; error: string } | null> {
   const enSuLugar = (): boolean => window.top === window && i.paginas.includes(location.origin + location.pathname.replace(/;jsessionid=[\w.!-]+$/i, ''));
   if (!enSuLugar()) return null;
   const campo = (selector: string): HTMLInputElement | null => {

@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { abrir, boton, DIST, esperar, foto, paso, ponerLector, sinDesfase, taller, ver } from './comun.mjs';
+import { build } from 'esbuild';
+import { abrir, aqui, boton, esperar, foto, paso, ponerLector, sinDesfase, taller, ver } from './comun.mjs';
 import { activarHuella, cargar, cartelito, CON_PERMISOS, DE_OTRA_SESION, DE_PACIOLI, enDisco, entrarComo, fugas, logo, SECRETA, servidor, sitios, tocarIr } from './falsos.mjs';
 
 const TALLER = 'Taller Ficticio SA';
@@ -154,18 +155,26 @@ export async function dosPantallas() {
 export async function paginaQueCambia() {
   const x = await abrir({ perfil: 'cambia', extension: CON_PERMISOS, servidor, sitios });
   const { c, p } = x;
-  // La función que corre dentro de la página, tal como quedó armada, en una dirección inventada.
-  const [enLaPagina] = readFileSync(join(DIST, 'fondo.js'), 'utf8').match(/^async function enLaPagina\([\s\S]*?^}$/m);
+  // La función que corre dentro de la página, armada sola desde su módulo, en una dirección inventada.
+  const { outputFiles } = await build({
+    stdin: { contents: "export { enLaPagina } from '../src/ingreso.ts'", resolveDir: aqui('.') },
+    bundle: true,
+    write: false,
+    format: 'iife',
+    globalName: 'ingreso',
+    target: 'chrome127',
+  });
   const ingreso = { paginas: ['https://fisco.invalido/ingreso'], usuario: '#u', clave: '#c', siguiente: '#paso' };
   const q = await c.newPage();
   /** `html`: la página; `antes`: lo que hace ella sola. Devuelve lo que quedó escrito y cuántas veces se tocó el botón. */
   const completar = async (html, antes = '') => {
     await q.goto(ingreso.paginas[0]);
+    await q.addScriptTag({ content: outputFiles[0].text });
     return q.evaluate(`(async () => {
       window.toques = 0;
       document.body.innerHTML = ${JSON.stringify(html)};
       ${antes}
-      const r = await (${enLaPagina})(${JSON.stringify(ingreso)}, { usuario: '20100000130', clave: ${JSON.stringify(SECRETA)} });
+      const r = await ingreso.enLaPagina(${JSON.stringify(ingreso)}, { usuario: '20100000130', clave: ${JSON.stringify(SECRETA)} });
       return { r: r !== null, u: document.querySelector('#u')?.value, c: document.querySelector('#c')?.value, toques };
     })()`);
   };
